@@ -125,11 +125,11 @@
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="button1" min="-2" pref="105" max="-2" attributes="0"/>
+                      <Component id="btnSignup" min="-2" pref="105" max="-2" attributes="0"/>
                       <Group type="102" attributes="0">
                           <Component id="label5" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="button2" min="-2" pref="79" max="-2" attributes="0"/>
+                          <Component id="btnGoLogin" min="-2" pref="79" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
@@ -165,10 +165,10 @@
                       <Component id="label4" min="-2" pref="28" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
-                  <Component id="button1" min="-2" pref="37" max="-2" attributes="0"/>
+                  <Component id="btnSignup" min="-2" pref="37" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="73" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                      <Component id="button2" alignment="0" max="32767" attributes="0"/>
+                      <Component id="btnGoLogin" alignment="0" max="32767" attributes="0"/>
                       <Component id="label5" alignment="0" min="-2" pref="33" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="32767" attributes="0"/>
@@ -208,7 +208,7 @@
             <Property name="text" type="java.lang.String" value="Password:"/>
           </Properties>
         </Component>
-        <Component class="java.awt.Button" name="button1">
+        <Component class="java.awt.Button" name="btnSignup">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ff" green="cc" red="cc" type="rgb"/>
@@ -216,7 +216,7 @@
             <Property name="label" type="java.lang.String" value="Sign Up"/>
           </Properties>
         </Component>
-        <Component class="java.awt.Button" name="button2">
+        <Component class="java.awt.Button" name="btnGoLogin">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="e1" green="cc" red="cc" type="rgb"/>
@@ -224,7 +224,7 @@
             <Property name="label" type="java.lang.String" value="Log In"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="button2ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGoLoginActionPerformed"/>
           </Events>
         </Component>
         <Component class="java.awt.Label" name="label5">

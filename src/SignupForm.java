@@ -15,8 +15,73 @@ public class SignupForm extends javax.swing.JFrame {
      * Creates new form SignupForm
      */
     public SignupForm() {
-        initComponents();
+    initComponents();
+    setLocationRelativeTo(null);
+
+    txtPassword.setEchoChar('*');
+
+    btnSignup.addActionListener(evt -> signupAccount());
+}
+    
+    private void signupAccount() {
+
+    String fullName = txtFullName.getText().trim();
+    String username = txtUsername.getText().trim();
+    String email = txtEmal.getText().trim();
+    String password = txtPassword.getText();
+
+    if (fullName.isEmpty() || username.isEmpty()
+            || email.isEmpty() || password.isEmpty()) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Please fill in all fields."
+        );
+        return;
     }
+
+    if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Please enter a valid email address."
+        );
+        return;
+    }
+
+    try {
+
+        boolean registered = AccountManager.registerAccount(
+                fullName, username, email, password
+        );
+
+        if (registered) {
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Account created successfully! You can now log in."
+            );
+
+            LoginForm login = new LoginForm();
+            login.setVisible(true);
+            this.dispose();
+
+        } else {
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Username already exists. Please choose another username."
+            );
+        }
+
+    } catch (java.io.IOException e) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Error saving account: " + e.getMessage()
+        );
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,8 +100,8 @@ public class SignupForm extends javax.swing.JFrame {
         label1 = new java.awt.Label();
         label3 = new java.awt.Label();
         label4 = new java.awt.Label();
-        button1 = new java.awt.Button();
-        button2 = new java.awt.Button();
+        btnSignup = new java.awt.Button();
+        btnGoLogin = new java.awt.Button();
         label5 = new java.awt.Label();
         label6 = new java.awt.Label();
         txtUsername = new java.awt.TextField();
@@ -85,14 +150,14 @@ public class SignupForm extends javax.swing.JFrame {
         label4.setFont(new java.awt.Font("Dialog", 1, 12)); // NOI18N
         label4.setText("Password:");
 
-        button1.setBackground(new java.awt.Color(204, 204, 255));
-        button1.setLabel("Sign Up");
+        btnSignup.setBackground(new java.awt.Color(204, 204, 255));
+        btnSignup.setLabel("Sign Up");
 
-        button2.setBackground(new java.awt.Color(204, 204, 225));
-        button2.setLabel("Log In");
-        button2.addActionListener(new java.awt.event.ActionListener() {
+        btnGoLogin.setBackground(new java.awt.Color(204, 204, 225));
+        btnGoLogin.setLabel("Log In");
+        btnGoLogin.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                button2ActionPerformed(evt);
+                btnGoLoginActionPerformed(evt);
             }
         });
 
@@ -147,11 +212,11 @@ public class SignupForm extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(button1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSignup, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(label5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(button2, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnGoLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -178,10 +243,10 @@ public class SignupForm extends javax.swing.JFrame {
                     .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(label4, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(28, 28, 28)
-                .addComponent(button1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnSignup, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(73, 73, 73)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(button2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnGoLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(label5, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -209,9 +274,13 @@ public class SignupForm extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtFullNameActionPerformed
 
-    private void button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button2ActionPerformed
+    private void btnGoLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGoLoginActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_button2ActionPerformed
+        LoginForm login = new LoginForm();
+        login.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnGoLoginActionPerformed
 
     private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsernameActionPerformed
         // TODO add your handling code here:
@@ -247,8 +316,8 @@ public class SignupForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private java.awt.Button button1;
-    private java.awt.Button button2;
+    private java.awt.Button btnGoLogin;
+    private java.awt.Button btnSignup;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private java.awt.Label label1;
