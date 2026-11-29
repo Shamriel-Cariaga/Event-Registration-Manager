@@ -81,8 +81,10 @@ public class LoginForm extends javax.swing.JFrame {
         label4.setFont(new java.awt.Font("Dialog", 1, 12)); // NOI18N
         label4.setText("Password:");
 
+        button1.setBackground(new java.awt.Color(204, 204, 255));
         button1.setLabel("LOGIN");
 
+        button2.setBackground(new java.awt.Color(204, 204, 225));
         button2.setLabel("Sign Up");
         button2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -205,11 +207,13 @@ public class LoginForm extends javax.swing.JFrame {
     private java.awt.Button button2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private java.awt.Label label1;
     private java.awt.Label label2;
     private java.awt.Label label3;
     private java.awt.Label label4;
     private java.awt.Label label5;
+    private java.awt.Label label6;
     private java.awt.TextField txtPassword;
     private java.awt.TextField txtUsername;
     // End of variables declaration//GEN-END:variables
