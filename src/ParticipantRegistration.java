@@ -767,11 +767,10 @@ private void clearFields() {
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-        
         String searchID = txtSearch.getText().trim();
 
         if (searchID.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this,
+        JOptionPane.showMessageDialog(this,
         "Please enter a Registration ID.");
         return;
     }
@@ -779,7 +778,7 @@ private void clearFields() {
 int index = linearSearch(searchID);
 
 if (index == -1) {
-    javax.swing.JOptionPane.showMessageDialog(this,
+    JOptionPane.showMessageDialog(this,
         "Participant not found.");
     return;
 }
@@ -787,15 +786,13 @@ if (index == -1) {
 txtRegistrationID.setText(registeredParticipants[index][0]);
 txtParticipantName.setText(registeredParticipants[index][1]);
 txtEmail.setText(registeredParticipants[index][2]);
-txtDate.setText(registeredParticipants[index][3]);
 
 String event = registeredParticipants[index][4];
 
 cmbSelectEvent.setEnabled(true);
 cmbSelectEvent.setSelectedItem(event);
 
-javax.swing.JOptionPane.showMessageDialog(this,
-    "Participant found!");
+JOptionPane.showMessageDialog(this, "Participant found!");
         
 
     }//GEN-LAST:event_btnSearchActionPerformed
