@@ -159,10 +159,10 @@ public static String getParticipantEvent(int index) {
 }
 
 private void clearFields() {
+
     txtRegistrationID.setText("");
     txtParticipantName.setText("");
     txtEmail.setText("");
-    txtDate.setText("");
     txtSearch.setText("");
 
     if (cmbSelectEvent.getItemCount() > 0) {
