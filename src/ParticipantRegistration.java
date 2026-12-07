@@ -896,16 +896,16 @@ JOptionPane.showMessageDialog(this, "Participant found!");
         String id = txtRegistrationID.getText().trim();
         String name = txtParticipantName.getText().trim();
         String email = txtEmail.getText().trim();
-        String date = txtDate.getText().trim();
 
-        if (id.isEmpty() || name.isEmpty() || email.isEmpty() || date.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this,
+        if (id.isEmpty() || name.isEmpty() || email.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
         "Please complete all fields.");
         return;
     }
 
-if (!cmbSelectEvent.isEnabled() || cmbSelectEvent.getSelectedItem() == null) {
-    javax.swing.JOptionPane.showMessageDialog(this,
+if (!cmbSelectEvent.isEnabled()
+        || cmbSelectEvent.getSelectedItem() == null) {
+    JOptionPane.showMessageDialog(this,
         "Please select an event.");
     return;
 }
@@ -913,21 +913,19 @@ if (!cmbSelectEvent.isEnabled() || cmbSelectEvent.getSelectedItem() == null) {
 int index = linearSearch(id);
 
 if (index == -1) {
-    javax.swing.JOptionPane.showMessageDialog(this,
+    JOptionPane.showMessageDialog(this,
         "Participant not found. Please search first.");
     return;
 }
 
 registeredParticipants[index][1] = name;
 registeredParticipants[index][2] = email;
-registeredParticipants[index][3] = date;
 registeredParticipants[index][4] = cmbSelectEvent.getSelectedItem().toString();
 
 saveRegistrations();
-
 displayParticipants();
 
-javax.swing.JOptionPane.showMessageDialog(this,
+JOptionPane.showMessageDialog(this,
     "Participant information updated successfully!");
 
 clearFields();
