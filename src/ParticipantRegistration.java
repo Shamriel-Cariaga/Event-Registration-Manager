@@ -22,9 +22,11 @@ public class ParticipantRegistration extends javax.swing.JFrame {
     model.setRowCount(0);
 
     for (int i = 0; i < registeredCount; i++) {
+
         model.addRow(new Object[]{
             registeredParticipants[i][0],
             registeredParticipants[i][1],
+            registeredParticipants[i][3],
             registeredParticipants[i][4]
         });
     }
@@ -43,7 +45,7 @@ private int linearSearch(String searchValue) {
     return -1;
 }
 
-public static String getRegistrationDate(int index) {
+public static String getRegistrationTimestamp(int index) {
     return registeredParticipants[index][3];
 }
 
