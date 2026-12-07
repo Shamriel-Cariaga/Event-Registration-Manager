@@ -186,24 +186,17 @@ private void clearFields() {
     displayParticipants();
 
     tblRegisteredParticipant.getSelectionModel().addListSelectionListener(e -> {
-
         if (!e.getValueIsAdjusting()) {
-
             int selectedRow = tblRegisteredParticipant.getSelectedRow();
 
             if (selectedRow != -1) {
-
                 String id = tblRegisteredParticipant.getValueAt(selectedRow, 0).toString();
-
                 int index = linearSearch(id);
 
                 if (index != -1) {
-
                     txtRegistrationID.setText(registeredParticipants[index][0]);
                     txtParticipantName.setText(registeredParticipants[index][1]);
                     txtEmail.setText(registeredParticipants[index][2]);
-                    txtDate.setText(registeredParticipants[index][3]);
-
                     cmbSelectEvent.setSelectedItem(registeredParticipants[index][4]);
                 }
             }
@@ -832,33 +825,27 @@ javax.swing.JOptionPane.showMessageDialog(this,
         String id = txtRegistrationID.getText().trim();
         String name = txtParticipantName.getText().trim();
         String email = txtEmail.getText().trim();
-        String date = txtDate.getText().trim();
 
-    // Check empty fields
-    if (id.isEmpty() || name.isEmpty() || email.isEmpty() || date.isEmpty()) {
-        JOptionPane.showMessageDialog(this,
-            "Please complete all fields.");
-        return;
+        if (id.isEmpty() || name.isEmpty() || email.isEmpty()) {
+             JOptionPane.showMessageDialog(this,
+                "Please complete all fields.");
+             return;
     }
 
-    // Check event selection
     if (!cmbSelectEvent.isEnabled()
             || cmbSelectEvent.getSelectedItem() == null
             || cmbSelectEvent.getSelectedItem().toString().equals("No events available")) {
-
         JOptionPane.showMessageDialog(this,
             "Please create an event first.");
         return;
     }
 
-    // Check array capacity
     if (registeredCount >= registeredParticipants.length) {
         JOptionPane.showMessageDialog(this,
             "Registration storage is full.");
         return;
     }
 
-    // Check duplicate Registration ID
     if (linearSearch(id) != -1) {
         JOptionPane.showMessageDialog(this,
             "Registration ID already exists.");
@@ -867,16 +854,19 @@ javax.swing.JOptionPane.showMessageDialog(this,
 
     String event = cmbSelectEvent.getSelectedItem().toString();
 
-    // Recreate array row if it was previously deleted
+    // Automatically generate registration timestamp
+    String timestamp = java.time.LocalDateTime.now()
+        .format(java.time.format.DateTimeFormatter
+        .ofPattern("yyyy-MM-dd HH:mm:ss"));
+
     if (registeredParticipants[registeredCount] == null) {
         registeredParticipants[registeredCount] = new String[5];
     }
 
-    // Store participant information
     registeredParticipants[registeredCount][0] = id;
     registeredParticipants[registeredCount][1] = name;
     registeredParticipants[registeredCount][2] = email;
-    registeredParticipants[registeredCount][3] = date;
+    registeredParticipants[registeredCount][3] = timestamp;
     registeredParticipants[registeredCount][4] = event;
 
     registeredCount++;
