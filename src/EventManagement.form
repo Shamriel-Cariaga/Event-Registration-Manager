@@ -158,39 +158,39 @@
                           <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="txtEventDate" alignment="0" max="32767" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="Id" alignment="0" min="-2" pref="55" max="-2" attributes="0"/>
-                                      <Component id="date" alignment="0" min="-2" pref="72" max="-2" attributes="0"/>
                                       <Component id="txtEventID" min="-2" pref="300" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="32767" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="time" alignment="0" min="-2" max="-2" attributes="0"/>
-                                      <Component id="txtEventTime" alignment="0" min="-2" pref="300" max="-2" attributes="0"/>
                                       <Component id="txtEventName" alignment="0" min="-2" pref="300" max="-2" attributes="0"/>
                                       <Component id="name" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <EmptySpace min="-2" pref="81" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="125" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="jLabel10" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
-                                  <Component id="btnAdd" min="-2" pref="185" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
-                                  <Component id="btnUpdate" min="-2" pref="185" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="41" max="-2" attributes="0"/>
-                                  <Component id="btnDelete" min="-2" pref="185" max="-2" attributes="0"/>
+                              <Group type="102" attributes="0">
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jLabel10" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
+                                          <Component id="btnAdd" min="-2" pref="185" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
+                                          <Component id="btnUpdate" min="-2" pref="185" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="41" max="-2" attributes="0"/>
+                                          <Component id="btnDelete" min="-2" pref="185" max="-2" attributes="0"/>
+                                      </Group>
+                                      <Component id="jLabel13" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
+                                      <Component id="jScrollPane4" min="-2" pref="734" max="-2" attributes="0"/>
+                                      <Component id="txtEventLocation" alignment="0" min="-2" pref="300" max="-2" attributes="0"/>
+                                      <Component id="venue" alignment="0" min="-2" pref="94" max="-2" attributes="0"/>
+                                      <Component id="description" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
+                                      <Component id="jScrollPane2" alignment="0" min="-2" pref="734" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="jLabel13" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
-                              <Component id="jScrollPane4" min="-2" pref="734" max="-2" attributes="0"/>
-                              <Component id="txtEventLocation" alignment="0" min="-2" pref="300" max="-2" attributes="0"/>
-                              <Component id="venue" alignment="0" min="-2" pref="94" max="-2" attributes="0"/>
-                              <Component id="description" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
-                              <Component id="jScrollPane2" alignment="0" min="-2" pref="734" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -211,21 +211,11 @@
                               <Component id="txtEventID" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="txtEventName" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="date" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                              <Component id="time" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                          </Group>
-                          <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="txtEventDate" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="txtEventTime" alignment="3" min="-2" max="-2" attributes="0"/>
-                          </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="venue" min="-2" pref="25" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="txtEventLocation" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="description" min="-2" pref="25" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="jScrollPane2" min="-2" pref="136" max="-2" attributes="0"/>
@@ -235,7 +225,7 @@
                               <Component id="btnUpdate" alignment="3" min="-2" pref="33" max="-2" attributes="0"/>
                               <Component id="btnDelete" alignment="3" min="-2" pref="33" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="129" max="-2" attributes="0"/>
                           <Component id="jLabel13" min="-2" pref="25" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                           <Component id="jScrollPane4" min="-2" pref="210" max="-2" attributes="0"/>
@@ -261,14 +251,6 @@
                     <Property name="text" type="java.lang.String" value="Event ID"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="date">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Eras Medium ITC" size="12" style="1"/>
-                    </Property>
-                    <Property name="text" type="java.lang.String" value="Event Date"/>
-                  </Properties>
-                </Component>
                 <Component class="javax.swing.JLabel" name="venue">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -291,23 +273,6 @@
                       <Font name="Eras Medium ITC" size="12" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Event Description"/>
-                  </Properties>
-                </Component>
-                <Component class="javax.swing.JLabel" name="time">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Eras Medium ITC" size="12" style="1"/>
-                    </Property>
-                    <Property name="text" type="java.lang.String" value="Event Time"/>
-                  </Properties>
-                </Component>
-                <Component class="javax.swing.JTextField" name="txtEventDate">
-                  <Properties>
-                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                        <LineBorder/>
-                      </Border>
-                    </Property>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JTextField" name="txtEventID">
@@ -345,15 +310,6 @@
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtEventNameActionPerformed"/>
                   </Events>
-                </Component>
-                <Component class="javax.swing.JTextField" name="txtEventTime">
-                  <Properties>
-                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                        <LineBorder/>
-                      </Border>
-                    </Property>
-                  </Properties>
                 </Component>
                 <Container class="javax.swing.JScrollPane" name="jScrollPane2">
                   <AuxValues>
@@ -452,7 +408,7 @@
                               <Table columnCount="4" rowCount="4">
                                 <Column editable="true" title="Event ID" type="java.lang.Object"/>
                                 <Column editable="true" title="Event Name" type="java.lang.Object"/>
-                                <Column editable="true" title="Date" type="java.lang.Object"/>
+                                <Column editable="true" title="Created At" type="java.lang.Object"/>
                                 <Column editable="true" title="Venue" type="java.lang.Object"/>
                               </Table>
                             </Property>

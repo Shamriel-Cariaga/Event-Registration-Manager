@@ -11,27 +11,24 @@ public class EventManagement extends javax.swing.JFrame {
     private static int eventCount = 0;
 
     // EVENT DATA CLASS
-    private static class EventData {
+private static class EventData {
     String eventID;
     String eventName;
-    String eventDate;
-    String eventTime;
+    String timestamp;
     String eventLocation;
     String eventDescription;
 
-    EventData(String id, String name, String date,
-              String time, String location, String description) {
+    EventData(String id, String name, String timestamp,
+              String location, String description) {
 
         this.eventID = id;
         this.eventName = name;
-        this.eventDate = date;
-        this.eventTime = time;
+        this.timestamp = timestamp;
         this.eventLocation = location;
         this.eventDescription = description;
     }
-    
-    
 }
+    
     // LINEAR SEARCH BY EVENT ID
 private int linearSearch(String searchID) {
 
@@ -77,8 +74,7 @@ private static void saveEvents() {
             writer.write(
                 encode(event.eventID) + "," +
                 encode(event.eventName) + "," +
-                encode(event.eventDate) + "," +
-                encode(event.eventTime) + "," +
+                encode(event.timestamp) + "," +
                 encode(event.eventLocation) + "," +
                 encode(event.eventDescription)
             );
@@ -92,6 +88,7 @@ private static void saveEvents() {
             "Error saving events: " + e.getMessage()
         );
     }
+
 }
 
 // LOAD EVENTS FROM TEXT FILE
@@ -115,7 +112,7 @@ public static void loadEvents() {
 
             String[] data = line.split(",", -1);
 
-            if (data.length == 6 && eventCount < events.length) {
+            if (data.length == 5 && eventCount < events.length) {
 
                 try {
                     events[eventCount] = new EventData(
@@ -123,8 +120,7 @@ public static void loadEvents() {
                         decode(data[1]),
                         decode(data[2]),
                         decode(data[3]),
-                        decode(data[4]),
-                        decode(data[5])
+                        decode(data[4])
                     );
 
                     eventCount++;
@@ -165,8 +161,6 @@ public static void loadEvents() {
                 if (index != -1) {
                     txtEventID.setText(events[index].eventID);
                     txtEventName.setText(events[index].eventName);
-                    txtEventDate.setText(events[index].eventDate);
-                    txtEventTime.setText(events[index].eventTime);
                     txtEventLocation.setText(events[index].eventLocation);
                     txtEventDescription.setText(events[index].eventDescription);
                 }
@@ -192,11 +186,11 @@ public static String getEventName(int index) {
     return events[index].eventName;
 }
 
-public static String getEventDate(int index) {
-    return events[index].eventDate;
+public static String getEventTimestamp(int index) {
+    return events[index].timestamp;
 }
     
-    // DISPLAY EVENTS IN JTABLE
+// DISPLAY EVENTS IN JTABLE
 private void displayEvents() {
 
     javax.swing.table.DefaultTableModel model =
@@ -209,7 +203,7 @@ private void displayEvents() {
         model.addRow(new Object[]{
             events[i].eventID,
             events[i].eventName,
-            events[i].eventDate,
+            events[i].timestamp,
             events[i].eventLocation
         });
     }
@@ -234,16 +228,12 @@ private void displayEvents() {
         jPanel4 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
         Id = new javax.swing.JLabel();
-        date = new javax.swing.JLabel();
         venue = new javax.swing.JLabel();
         name = new javax.swing.JLabel();
         description = new javax.swing.JLabel();
-        time = new javax.swing.JLabel();
-        txtEventDate = new javax.swing.JTextField();
         txtEventID = new javax.swing.JTextField();
         txtEventLocation = new javax.swing.JTextField();
         txtEventName = new javax.swing.JTextField();
-        txtEventTime = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtEventDescription = new javax.swing.JTextArea();
         btnAdd = new javax.swing.JButton();
@@ -290,9 +280,6 @@ private void displayEvents() {
         Id.setFont(new java.awt.Font("Eras Medium ITC", 1, 12)); // NOI18N
         Id.setText("Event ID");
 
-        date.setFont(new java.awt.Font("Eras Medium ITC", 1, 12)); // NOI18N
-        date.setText("Event Date");
-
         venue.setFont(new java.awt.Font("Eras Medium ITC", 1, 12)); // NOI18N
         venue.setText("Event Location");
 
@@ -301,11 +288,6 @@ private void displayEvents() {
 
         description.setFont(new java.awt.Font("Eras Medium ITC", 1, 12)); // NOI18N
         description.setText("Event Description");
-
-        time.setFont(new java.awt.Font("Eras Medium ITC", 1, 12)); // NOI18N
-        time.setText("Event Time");
-
-        txtEventDate.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         txtEventID.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         txtEventID.addActionListener(new java.awt.event.ActionListener() {
@@ -327,8 +309,6 @@ private void displayEvents() {
                 txtEventNameActionPerformed(evt);
             }
         });
-
-        txtEventTime.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         txtEventDescription.setColumns(20);
         txtEventDescription.setRows(5);
@@ -374,7 +354,7 @@ private void displayEvents() {
                 {null, null, null, null}
             },
             new String [] {
-                "Event ID", "Event Name", "Date", "Venue"
+                "Event ID", "Event Name", "Created At", "Venue"
             }
         ));
         tblEvents.setSelectionBackground(new java.awt.Color(0, 51, 102));
@@ -397,34 +377,32 @@ private void displayEvents() {
                 .addGap(39, 39, 39)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtEventDate)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(Id, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(date, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtEventID, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(time)
-                            .addComponent(txtEventTime, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtEventName, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(name))
-                        .addGap(81, 81, 81))
-                    .addComponent(jLabel10)
+                        .addGap(125, 125, 125))
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(40, 40, 40)
-                        .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(37, 37, 37)
-                        .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(41, 41, 41)
-                        .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel13)
-                    .addComponent(jLabel12)
-                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtEventLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(venue, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(description, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(44, 44, 44))
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel10)
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGap(40, 40, 40)
+                                .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(37, 37, 37)
+                                .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(41, 41, 41)
+                                .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel13)
+                            .addComponent(jLabel12)
+                            .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtEventLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(venue, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(description, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(44, 44, 44))))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -441,19 +419,11 @@ private void displayEvents() {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtEventID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtEventName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(9, 9, 9)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(date, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(time, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(9, 9, 9)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtEventDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtEventTime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(venue, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtEventLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23)
+                .addGap(18, 18, 18)
                 .addComponent(description, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -462,7 +432,7 @@ private void displayEvents() {
                     .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(63, 63, 63)
+                .addGap(129, 129, 129)
                 .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(31, 31, 31)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -547,10 +517,6 @@ private void displayEvents() {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtEventNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEventNameActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtEventNameActionPerformed
-
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
          Dashboard dashboard = new Dashboard();
@@ -560,65 +526,48 @@ private void displayEvents() {
          this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
-    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         // TODO add your handling code here:
         String id = txtEventID.getText().trim();
-        String eventName = txtEventName.getText().trim();
-        String eventDate = txtEventDate.getText().trim();
-        String eventTime = txtEventTime.getText().trim();
-        String location = txtEventLocation.getText().trim();
-        String description = txtEventDescription.getText().trim();
 
-       // VALIDATION
-      if (id.isEmpty() || id.equalsIgnoreCase("Enter ID") ||
-          eventName.isEmpty() || eventName.equalsIgnoreCase("Enter event name") ||
-          eventDate.isEmpty() || eventDate.equalsIgnoreCase("MM/DD/YYYY") ||
-          eventTime.isEmpty() || eventTime.equalsIgnoreCase("Enter event time") ||
-          location.isEmpty() || location.equalsIgnoreCase("Enter event location") ||
-          description.isEmpty() || description.equalsIgnoreCase("Enter event description...")) {
+        // SEARCH EVENT USING LINEAR SEARCH
+        int index = linearSearch(id);
 
-          javax.swing.JOptionPane.showMessageDialog(this,
-              "Please complete all event information.");
+        if (index == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,"Event not found!");
+            return;
+        }
 
-          return;
-}
+        // CONFIRM DELETION
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to delete this event?",
+            "Delete Event",
+            javax.swing.JOptionPane.YES_NO_OPTION
+        );
 
-// CHECK ARRAY CAPACITY
-if (eventCount >= events.length) {
+        if (confirm == javax.swing.JOptionPane.YES_OPTION) {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "Event storage is full!");
+            // REMOVE EVENT BY SHIFTING ARRAY ELEMENTS
+            for (int i = index; i < eventCount - 1; i++) {
+                events[i] = events[i + 1];
+            }
 
-    return;
-}
+            events[eventCount - 1] = null;
+            eventCount--;
 
-// CHECK DUPLICATE EVENT ID USING LINEAR SEARCH
-if (linearSearch(id) != -1) {
+            saveEvents();
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "Event ID already exists!");
+            // REFRESH TABLE
+            displayEvents();
 
-    return;
-}
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Event deleted successfully!");
 
-// ADD EVENT TO ARRAY
-events[eventCount] = new EventData(
-    id, eventName, eventDate, eventTime, location, description
-);
+            clearFields();
+        }
 
-eventCount++;
-
-saveEvents();
-
-// UPDATE JTABLE
-displayEvents();
-
-javax.swing.JOptionPane.showMessageDialog(this,
-    "Event added successfully!");
-
-// CLEAR FIELDS
-clearFields();
-    }//GEN-LAST:event_btnAddActionPerformed
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
         // TODO add your handling code here:
@@ -627,106 +576,109 @@ clearFields();
        // SEARCH EVENT USING LINEAR SEARCH
        int index = linearSearch(id);
 
-       if (index == -1) {
-
-       javax.swing.JOptionPane.showMessageDialog(this,
-        "Event not found!");
-
-       return;
-}
-
-String eventName = txtEventName.getText().trim();
-String eventDate = txtEventDate.getText().trim();
-String eventTime = txtEventTime.getText().trim();
-String location = txtEventLocation.getText().trim();
-String description = txtEventDescription.getText().trim();
-
-// VALIDATION
-if (eventName.isEmpty() || eventName.equalsIgnoreCase("Enter event name") ||
-    eventDate.isEmpty() || eventDate.equalsIgnoreCase("MM/DD/YYYY") ||
-    eventTime.isEmpty() || eventTime.equalsIgnoreCase("Enter event time") ||
-    location.isEmpty() || location.equalsIgnoreCase("Enter event location") ||
-    description.isEmpty() || description.equalsIgnoreCase("Enter event description...")) {
-
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "Please complete all event information.");
-
-    return;
-}
-
-// UPDATE ARRAY RECORD
-events[index].eventName = eventName;
-events[index].eventDate = eventDate;
-events[index].eventTime = eventTime;
-events[index].eventLocation = location;
-events[index].eventDescription = description;
-
-saveEvents();
-
-// REFRESH TABLE
-displayEvents();
-
-javax.swing.JOptionPane.showMessageDialog(this,
-    "Event updated successfully!");
-
-clearFields();
-    }//GEN-LAST:event_btnUpdateActionPerformed
-
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-        // TODO add your handling code here:
-        String id = txtEventID.getText().trim();
-
-       // SEARCH EVENT USING LINEAR SEARCH
-       int index = linearSearch(id);
-
-       if (index == -1) {
-            javax.swing.JOptionPane.showMessageDialog(this,"Event not found!");
-        return;
-        }
-
-    // CONFIRM DELETION
-    int confirm = javax.swing.JOptionPane.showConfirmDialog(
-        this,
-        "Are you sure you want to delete this event?",
-        "Delete Event",
-        javax.swing.JOptionPane.YES_NO_OPTION
-    );
-
-    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
-
-        // REMOVE EVENT BY SHIFTING ARRAY ELEMENTS
-        for (int i = index; i < eventCount - 1; i++) {
-            events[i] = events[i + 1];
-        }
-
-        events[eventCount - 1] = null;
-        eventCount--;
-        
-        saveEvents();
-
-        // REFRESH TABLE
-        displayEvents();
+        if (index == -1) {
 
         javax.swing.JOptionPane.showMessageDialog(this,
-            "Event deleted successfully!");
+            "Event not found!");
 
-        clearFields();
+        return;
     }
 
+    String eventName = txtEventName.getText().trim();
+    String location = txtEventLocation.getText().trim();
+    String description = txtEventDescription.getText().trim();
 
-    }//GEN-LAST:event_btnDeleteActionPerformed
-    // CLEAR ALL INPUT FIELDS
-    private void clearFields() {
+    // VALIDATION
+    if (eventName.isEmpty() ||
+        location.isEmpty() ||
+        description.isEmpty()) {
 
-        txtEventID.setText("");
-        txtEventName.setText("");
-        txtEventDate.setText("");
-        txtEventTime.setText("");
-        txtEventLocation.setText("");
-        txtEventDescription.setText("");
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please complete all event information.");
 
-        tblEvents.clearSelection();
+        return;
     }
+
+    // UPDATE EVENT INFORMATION
+    events[index].eventName = eventName;
+    events[index].eventLocation = location;
+    events[index].eventDescription = description;
+
+    // ORIGINAL TIMESTAMP IS PRESERVED
+    saveEvents();
+
+    displayEvents();
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Event updated successfully!");
+
+    clearFields();
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        // TODO add your handling code here:
+        String id = txtEventID.getText().trim();
+        String eventName = txtEventName.getText().trim();
+        String location = txtEventLocation.getText().trim();
+        String description = txtEventDescription.getText().trim();
+
+    // VALIDATION
+        if (id.isEmpty() || id.equalsIgnoreCase("Enter ID") ||
+            eventName.isEmpty() || eventName.equalsIgnoreCase("Enter event name") ||
+            location.isEmpty() || location.equalsIgnoreCase("Enter event location") ||
+            description.isEmpty() || description.equalsIgnoreCase("Enter event description...")) {
+
+             javax.swing.JOptionPane.showMessageDialog(this,
+             "Please complete all event information.");
+
+             return;
+    }
+
+    // CHECK ARRAY CAPACITY
+    if (eventCount >= events.length) {
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Event storage is full!");
+
+        return;
+    }
+
+    // CHECK DUPLICATE EVENT ID USING LINEAR SEARCH
+    if (linearSearch(id) != -1) {
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Event ID already exists!");
+
+        return;
+    }
+
+    // AUTOMATIC TIMESTAMP
+    String timestamp = java.time.LocalDateTime.now()
+        .format(java.time.format.DateTimeFormatter
+        .ofPattern("yyyy-MM-dd HH:mm:ss"));
+
+    // ADD EVENT TO ARRAY
+    events[eventCount] = new EventData(
+        id, eventName, timestamp, location, description
+    );
+
+    eventCount++;
+
+    saveEvents();
+
+    // UPDATE TABLE
+    displayEvents();
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Event added successfully!");
+
+    clearFields();
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void txtEventNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEventNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEventNameActionPerformed
+
     private void txtEventLocationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEventLocationActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEventLocationActionPerformed
@@ -734,7 +686,16 @@ clearFields();
     private void txtEventIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEventIDActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEventIDActionPerformed
+    // CLEAR ALL INPUT FIELDS
+    private void clearFields() {
 
+        txtEventID.setText("");
+        txtEventName.setText("");
+        txtEventLocation.setText("");
+        txtEventDescription.setText("");
+
+        tblEvents.clearSelection();
+    }
     /**
      * @param args the command line arguments
      */
@@ -766,7 +727,6 @@ clearFields();
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnUpdate;
-    private javax.swing.JLabel date;
     private javax.swing.JLabel description;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -785,13 +745,10 @@ clearFields();
     private javax.swing.JTextField jTextField4;
     private javax.swing.JLabel name;
     private javax.swing.JTable tblEvents;
-    private javax.swing.JLabel time;
-    private javax.swing.JTextField txtEventDate;
     private javax.swing.JTextArea txtEventDescription;
     private javax.swing.JTextField txtEventID;
     private javax.swing.JTextField txtEventLocation;
     private javax.swing.JTextField txtEventName;
-    private javax.swing.JTextField txtEventTime;
     private javax.swing.JLabel venue;
     // End of variables declaration//GEN-END:variables
 }
