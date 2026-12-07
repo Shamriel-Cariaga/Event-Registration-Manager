@@ -38,49 +38,31 @@ private void updateDashboard() {
     int upcomingEvents = 0;
     int registeredToday = 0;
 
-    // Count upcoming events
-    for (int i = 0; i < totalEvents; i++) {
-        try {
-            String date = EventManagement.getEventDate(i);
-
-            java.time.LocalDate eventDate =
-                java.time.LocalDate.parse(
-                    date,
-                    java.time.format.DateTimeFormatter.ofPattern("MM/dd/yyyy")
-                );
-
-            if (!eventDate.isBefore(java.time.LocalDate.now())) {
-                upcomingEvents++;
-            }
-
-        } catch (Exception e) {
-            // Ignore invalid dates
-        }
-    }
-
     // Count registrations made today
-    String today = java.time.LocalDate.now().format(
-        java.time.format.DateTimeFormatter.ofPattern("MM/dd/yyyy")
-    );
+    String today = java.time.LocalDate.now().toString();
 
     for (int i = 0; i < totalParticipants; i++) {
-        String registrationDate =
-            ParticipantRegistration.getRegistrationDate(i);
 
-        if (registrationDate != null &&
-            registrationDate.trim().equals(today)) {
+        String registrationTimestamp =
+            ParticipantRegistration.getRegistrationTimestamp(i);
+
+        if (registrationTimestamp != null
+                && registrationTimestamp.length() >= 10
+                && registrationTimestamp.substring(0, 10).equals(today)) {
+
             registeredToday++;
         }
     }
 
-    // Display numbers only
+    // Display numbers
     jLabel6.setText(String.valueOf(totalEvents));
     jLabel7.setText(String.valueOf(totalParticipants));
     jLabel5.setText(String.valueOf(upcomingEvents));
     jLabel8.setText(String.valueOf(registeredToday));
 
     // Make numbers bigger
-    java.awt.Font numberFont = new java.awt.Font("Arial", java.awt.Font.BOLD, 32);
+    java.awt.Font numberFont =
+        new java.awt.Font("Arial", java.awt.Font.BOLD, 32);
 
     jLabel6.setFont(numberFont);
     jLabel7.setFont(numberFont);
