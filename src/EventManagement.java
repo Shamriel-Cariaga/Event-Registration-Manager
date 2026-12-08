@@ -162,6 +162,7 @@ public static void loadEvents() {
                     txtEventID.setText(events[index].eventID);
                     txtEventName.setText(events[index].eventName);
                     txtEventLocation.setText(events[index].eventLocation);
+                    txtEventDate.setText(events[index].eventDate);
                     txtEventDescription.setText(events[index].eventDescription);
                 }
             }
@@ -203,7 +204,7 @@ private void displayEvents() {
         model.addRow(new Object[]{
             events[i].eventID,
             events[i].eventName,
-            events[i].timestamp,
+            events[i].eventDate,
             events[i].eventLocation
         });
     }
