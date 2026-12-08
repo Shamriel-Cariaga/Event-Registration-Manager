@@ -74,7 +74,7 @@ private static void saveEvents() {
             writer.write(
                 encode(event.eventID) + "," +
                 encode(event.eventName) + "," +
-                encode(event.timestamp) + "," +
+                encode(event.eventDate) + "," +
                 encode(event.eventLocation) + "," +
                 encode(event.eventDescription)
             );
@@ -640,56 +640,52 @@ private void displayEvents() {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         // TODO add your handling code here:
-        String id = txtEventID.getText().trim();
-        String eventName = txtEventName.getText().trim();
-        String location = txtEventLocation.getText().trim();
-        String description = txtEventDescription.getText().trim();
+    String id = txtEventID.getText().trim();
+    String eventName = txtEventName.getText().trim();
+    String date = txtEventDate.getText().trim();
+    String location = txtEventLocation.getText().trim();
+    String description = txtEventDescription.getText().trim();
 
-    // VALIDATION
-        if (id.isEmpty() || id.equalsIgnoreCase("Enter ID") ||
-            eventName.isEmpty() || eventName.equalsIgnoreCase("Enter event name") ||
-            location.isEmpty() || location.equalsIgnoreCase("Enter event location") ||
-            description.isEmpty() || description.equalsIgnoreCase("Enter event description...")) {
+    if (id.isEmpty() || eventName.isEmpty() || date.isEmpty()
+            || location.isEmpty() || description.isEmpty()) {
 
-             javax.swing.JOptionPane.showMessageDialog(this,
-             "Please complete all event information.");
-
-             return;
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please complete all event information.");
+        return;
     }
 
-    // CHECK ARRAY CAPACITY
-    if (eventCount >= events.length) {
+    // VALIDATE DATE FORMAT
+    try {
+        java.time.LocalDate.parse(
+            date,
+            java.time.format.DateTimeFormatter.ofPattern("uuuu-MM-dd")
+        );
+    } catch (java.time.format.DateTimeParseException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Invalid date! Use yyyy-MM-dd (Example: 2026-12-15).");
+        return;
+    }
 
+    if (eventCount >= events.length) {
         javax.swing.JOptionPane.showMessageDialog(this,
             "Event storage is full!");
-
         return;
     }
 
-    // CHECK DUPLICATE EVENT ID USING LINEAR SEARCH
     if (linearSearch(id) != -1) {
-
         javax.swing.JOptionPane.showMessageDialog(this,
             "Event ID already exists!");
-
         return;
     }
-
-    // AUTOMATIC TIMESTAMP
-    String timestamp = java.time.LocalDateTime.now()
-        .format(java.time.format.DateTimeFormatter
-        .ofPattern("yyyy-MM-dd HH:mm:ss"));
 
     // ADD EVENT TO ARRAY
     events[eventCount] = new EventData(
-        id, eventName, timestamp, location, description
+        id, eventName, date, location, description
     );
 
     eventCount++;
 
     saveEvents();
-
-    // UPDATE TABLE
     displayEvents();
 
     javax.swing.JOptionPane.showMessageDialog(this,
