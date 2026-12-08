@@ -596,40 +596,46 @@ private void displayEvents() {
         // TODO add your handling code here:
         String id = txtEventID.getText().trim();
 
-       // SEARCH EVENT USING LINEAR SEARCH
-       int index = linearSearch(id);
+        int index = linearSearch(id);
 
         if (index == -1) {
-
-        javax.swing.JOptionPane.showMessageDialog(this,
-            "Event not found!");
-
-        return;
+            javax.swing.JOptionPane.showMessageDialog(this,
+               "Event not found!");
+               return;
     }
 
     String eventName = txtEventName.getText().trim();
+    String date = txtEventDate.getText().trim();
     String location = txtEventLocation.getText().trim();
     String description = txtEventDescription.getText().trim();
 
-    // VALIDATION
-    if (eventName.isEmpty() ||
-        location.isEmpty() ||
-        description.isEmpty()) {
+    if (eventName.isEmpty() || date.isEmpty()
+            || location.isEmpty() || description.isEmpty()) {
 
         javax.swing.JOptionPane.showMessageDialog(this,
             "Please complete all event information.");
+        return;
+    }
 
+    // VALIDATE DATE FORMAT
+    try {
+        java.time.LocalDate.parse(
+            date,
+            java.time.format.DateTimeFormatter.ofPattern("uuuu-MM-dd")
+        );
+    } catch (java.time.format.DateTimeParseException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Invalid date! Use yyyy-MM-dd (Example: 2026-12-15).");
         return;
     }
 
     // UPDATE EVENT INFORMATION
     events[index].eventName = eventName;
+    events[index].eventDate = date;
     events[index].eventLocation = location;
     events[index].eventDescription = description;
 
-    // ORIGINAL TIMESTAMP IS PRESERVED
     saveEvents();
-
     displayEvents();
 
     javax.swing.JOptionPane.showMessageDialog(this,
@@ -640,11 +646,11 @@ private void displayEvents() {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         // TODO add your handling code here:
-    String id = txtEventID.getText().trim();
-    String eventName = txtEventName.getText().trim();
-    String date = txtEventDate.getText().trim();
-    String location = txtEventLocation.getText().trim();
-    String description = txtEventDescription.getText().trim();
+        String id = txtEventID.getText().trim();
+        String eventName = txtEventName.getText().trim();
+        String date = txtEventDate.getText().trim();
+        String location = txtEventLocation.getText().trim();
+        String description = txtEventDescription.getText().trim();
 
     if (id.isEmpty() || eventName.isEmpty() || date.isEmpty()
             || location.isEmpty() || description.isEmpty()) {
@@ -714,6 +720,7 @@ private void displayEvents() {
 
         txtEventID.setText("");
         txtEventName.setText("");
+        txtEventDate.setText("");
         txtEventLocation.setText("");
         txtEventDescription.setText("");
 
