@@ -183,10 +183,19 @@
                                       <Component id="jLabel13" min="-2" max="-2" attributes="0"/>
                                       <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
                                       <Component id="jScrollPane4" min="-2" pref="734" max="-2" attributes="0"/>
-                                      <Component id="txtEventLocation" alignment="0" min="-2" pref="300" max="-2" attributes="0"/>
-                                      <Component id="venue" alignment="0" min="-2" pref="94" max="-2" attributes="0"/>
                                       <Component id="description" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
                                       <Component id="jScrollPane2" alignment="0" min="-2" pref="734" max="-2" attributes="0"/>
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="venue" alignment="0" min="-2" pref="94" max="-2" attributes="0"/>
+                                              <Component id="txtEventLocation" alignment="0" min="-2" pref="300" max="-2" attributes="0"/>
+                                          </Group>
+                                          <EmptySpace min="-2" pref="53" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="txtEventDate" min="-2" pref="300" max="-2" attributes="0"/>
+                                              <Component id="name1" min="-2" max="-2" attributes="0"/>
+                                          </Group>
+                                      </Group>
                                   </Group>
                                   <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                               </Group>
@@ -212,9 +221,15 @@
                               <Component id="txtEventName" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="venue" min="-2" pref="25" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="venue" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
+                              <Component id="name1" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
+                          </Group>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="txtEventLocation" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="txtEventLocation" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtEventDate" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="description" min="-2" pref="25" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
@@ -408,7 +423,7 @@
                               <Table columnCount="4" rowCount="4">
                                 <Column editable="true" title="Event ID" type="java.lang.Object"/>
                                 <Column editable="true" title="Event Name" type="java.lang.Object"/>
-                                <Column editable="true" title="Created At" type="java.lang.Object"/>
+                                <Column editable="true" title="Date Held" type="java.lang.Object"/>
                                 <Column editable="true" title="Venue" type="java.lang.Object"/>
                               </Table>
                             </Property>
@@ -466,6 +481,26 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Event List"/>
                   </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="name1">
+                  <Properties>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Eras Medium ITC" size="12" style="1"/>
+                    </Property>
+                    <Property name="text" type="java.lang.String" value="Date Held"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JTextField" name="txtEventDate">
+                  <Properties>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                        <LineBorder/>
+                      </Border>
+                    </Property>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtEventDateActionPerformed"/>
+                  </Events>
                 </Component>
               </SubComponents>
             </Container>

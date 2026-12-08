@@ -11,19 +11,19 @@ public class EventManagement extends javax.swing.JFrame {
     private static int eventCount = 0;
 
     // EVENT DATA CLASS
-private static class EventData {
+    private static class EventData {
     String eventID;
     String eventName;
-    String timestamp;
+    String eventDate;
     String eventLocation;
     String eventDescription;
 
-    EventData(String id, String name, String timestamp,
-              String location, String description) {
+        EventData(String id, String name, String date,
+        String location, String description) {
 
         this.eventID = id;
         this.eventName = name;
-        this.timestamp = timestamp;
+        this.eventDate = date;
         this.eventLocation = location;
         this.eventDescription = description;
     }
@@ -186,8 +186,8 @@ public static String getEventName(int index) {
     return events[index].eventName;
 }
 
-public static String getEventTimestamp(int index) {
-    return events[index].timestamp;
+public static String getEventDate(int index) {
+    return events[index].eventDate;
 }
     
 // DISPLAY EVENTS IN JTABLE
@@ -244,6 +244,8 @@ private void displayEvents() {
         tblEvents = new javax.swing.JTable();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
+        name1 = new javax.swing.JLabel();
+        txtEventDate = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
@@ -354,7 +356,7 @@ private void displayEvents() {
                 {null, null, null, null}
             },
             new String [] {
-                "Event ID", "Event Name", "Created At", "Venue"
+                "Event ID", "Event Name", "Date Held", "Venue"
             }
         ));
         tblEvents.setSelectionBackground(new java.awt.Color(0, 51, 102));
@@ -368,6 +370,16 @@ private void displayEvents() {
 
         jLabel13.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel13.setText("Event List");
+
+        name1.setFont(new java.awt.Font("Eras Medium ITC", 1, 12)); // NOI18N
+        name1.setText("Date Held");
+
+        txtEventDate.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtEventDate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtEventDateActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -398,10 +410,16 @@ private void displayEvents() {
                             .addComponent(jLabel13)
                             .addComponent(jLabel12)
                             .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtEventLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(venue, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(description, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(venue, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtEventLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(53, 53, 53)
+                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtEventDate, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(name1))))
                         .addGap(44, 44, 44))))
         );
         jPanel4Layout.setVerticalGroup(
@@ -420,9 +438,13 @@ private void displayEvents() {
                     .addComponent(txtEventID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtEventName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(venue, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(venue, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(name1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtEventLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtEventLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtEventDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(description, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -686,6 +708,10 @@ private void displayEvents() {
     private void txtEventIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEventIDActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEventIDActionPerformed
+
+    private void txtEventDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEventDateActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEventDateActionPerformed
     // CLEAR ALL INPUT FIELDS
     private void clearFields() {
 
@@ -744,7 +770,9 @@ private void displayEvents() {
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JLabel name;
+    private javax.swing.JLabel name1;
     private javax.swing.JTable tblEvents;
+    private javax.swing.JTextField txtEventDate;
     private javax.swing.JTextArea txtEventDescription;
     private javax.swing.JTextField txtEventID;
     private javax.swing.JTextField txtEventLocation;
